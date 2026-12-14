@@ -63,7 +63,10 @@ some depending on the environment variables supplied.
 - To use fish audio, no server-side key is needed: put your own Fish Audio API
   key in the custom speech credential's api key field, and it is forwarded to
   Fish Audio (`/synthesize/fish` does not check `API_KEY`). Set the voice to a
-  Fish Audio voice model ID. Optionally supply `FISH_MODEL` (defaults to `s3-pro`).
+  Fish Audio voice model ID. Optionally supply `FISH_MODEL` (`s3-pro`,
+  `s3-pro-free`, `drama-3`, `s2.1-pro`, ...; defaults to `s3-pro`); you can also
+  pick the model per voice by naming the voice `<model>:<voice id>`
+  (e.g. `drama-3:<voice id>`). Model names are passed to Fish Audio unchecked.
   `FISH_TIMEOUT_MS` caps the wait for the first audio byte (default 30000). It
   serves both modes: check "Enable text-to-speech streaming" to stream, or leave
   it unchecked to receive a complete WAV file
