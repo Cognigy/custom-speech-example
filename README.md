@@ -9,6 +9,7 @@ using the speech API. It showcases the incorporation of the following examples:
 - [google](https://cloud.google.com/text-to-speech/docs) — non-streaming
 - [elevenlabs](https://beta.elevenlabs.io/) — non-streaming
 - [rime](https://docs.rime.ai/api-reference/coda/http) — non-streaming
+- [fish audio](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech) — streaming and non-streaming
 - [deepgram](https://developers.deepgram.com/docs/text-to-speech) — **streaming** (reference implementation of the streaming TTS contract)
 
 **STT**:
@@ -59,6 +60,11 @@ some depending on the environment variables supplied.
   also pick the model per voice by naming the voice `<modelId>:<speaker>`
   (e.g. `arcana:luna`). `RIME_TIMEOUT_MS` caps the upstream request time
   (default 30000)
+- To use fish audio, supply `FISH_API_KEY`. Set the voice to a Fish Audio voice
+  model ID. Optionally supply `FISH_MODEL` (defaults to `s3-pro`).
+  `FISH_TIMEOUT_MS` caps the wait for the first audio byte (default 30000). It
+  serves both modes: check "Enable text-to-speech streaming" to stream, or leave
+  it unchecked to receive a complete WAV file
 - To use deepgram (streaming TTS), supply `DEEPGRAM_API_KEY`
 - To use assemblyAI, supply `ASSEMBLY_AI_API_TOKEN` which has your assemblyAI api key
 - To use gladia, supply `GLADIA_API_KEY`
