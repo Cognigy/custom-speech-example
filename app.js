@@ -35,6 +35,8 @@ transcribeWsServer.on('connection', transcribe.bind(null, logger));
 /* set up the http server for the TTS api */
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+/* fish authenticates with the caller's own Fish Audio key instead of API_KEY */
+app.use('/synthesize/fish', require('./lib/tts/fish'));
 app.use('/synthesize', verifyApiKey, routes);
 app.use((err, req, res, next) => {
   logger.error(err, 'burped error');
